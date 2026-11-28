@@ -1,5 +1,6 @@
 package citas
 
 type PlanificacionSemanal struct {
-	citas []Cita
+	solicitudes []Solicitud
+	citas       []Cita
 }

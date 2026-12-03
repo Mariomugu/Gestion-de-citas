@@ -31,3 +31,5 @@ Mediante el despliegue en la nube, el sistema podrá estar disponible de forma r
 
 # Configuración inicial
 Toda la configuración inicial se encuentra en [Configuracion.md](./Configuracion.md)
+
+En esta línea se explicará como comprobar la sintaxis del modelo mediante check.

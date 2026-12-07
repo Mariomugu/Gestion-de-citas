@@ -1,10 +1,14 @@
 package citas
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 type PlanificacionSemanal struct {
-	pendientes []Peticion
-	citas      []Cita
+	inicioSemana time.Time
+	pendientes   []Peticion
+	citas        []Cita
 }
 
 type SinHuecoError struct {

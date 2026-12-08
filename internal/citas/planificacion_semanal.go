@@ -7,7 +7,6 @@ import (
 
 type PlanificacionSemanal struct {
 	inicioSemana time.Time
-	pendientes   []Peticion
 	citas        []Cita
 }
 

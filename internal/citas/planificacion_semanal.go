@@ -7,7 +7,7 @@ import (
 
 type PlanificacionSemanal struct {
 	inicioSemana time.Time
-	citas        map[DiaYHora]Peticion
+	citas        map[time.Weekday]map[time.Duration]Peticion
 }
 
 type SinHuecoError struct {

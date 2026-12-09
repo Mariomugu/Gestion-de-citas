@@ -15,5 +15,5 @@ type SinHuecoError struct {
 }
 
 func (e SinHuecoError) Error() string {
-	return fmt.Sprintf("no hay hueco para la petición de %s (%s)", e.Peticion.clienta, e.Peticion.servicio.nombre)
+	return fmt.Sprintf("no hay hueco para la petición de %s", e.Peticion.servicio.nombre)
 }

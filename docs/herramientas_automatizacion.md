@@ -22,3 +22,19 @@ Los tiempos se han mediod con hyperfine para poder tomar una media de varias eje
 | grog v0.50.0 | 16.885 s | 3.442 s | 13.059 – 19.729 s | 13.8 MiB |
 
 ![Medición de instalación](../imagenes/instalacion.png)
+
+
+### Tiempos de ejecución de `check`
+
+De nuevo tomadas con hyperfine, esta vez con 10 ejecuciones de la tarea `check` en cada
+herramienta. Todas realizan lo mismo: gofmt -e internal/ > /dev/null
+
+| Herramienta | Media | σ | Mín – Máx | Memoria |
+| --- | --- | --- | --- | --- |
+| make | 3.1 ms | 0.8 ms | 1.9 – 4.3 ms | 7.8 MiB |
+| xc | 195.1 ms | 3.6 ms | 189.9 – 200.4 ms | 12.4 MiB |
+| rex | 3.4 ms | 0.5 ms | 2.6 – 4.5 ms | 7.6 MiB |
+| 1build | 3.3 ms | 0.5 ms | 2.9 – 4.5 ms | 8.1 MiB |
+| grog | 519.0 ms | 2.0 ms | 516.4 – 524.1 ms | 42.8 MiB |
+
+![Medición de ejecución](../imagenes/ejecucion.png)

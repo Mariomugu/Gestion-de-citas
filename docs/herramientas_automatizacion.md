@@ -2,13 +2,18 @@
 
 ## Gestor de dependencias
 
-**Elegido: `go mod`.** Es el gestor de dependencias oficial de Go y es el el
+**Elegido: `go mod`.** Es el gestor de dependencias oficial de Go y es el
   estándar del lenguaje desde Go 1.16. Otras herramientas anteriores como `dep`, `glide`,
   `godep` quedaron obsoletas.
 
 ## Gestor de tareas
 
 Las herramientas que he comparado son `xc`, `rex`, `1build` y `grog`. Finalmente `make` al estar ya instalado en la mayoría de entornos linux.
+
+### Entorno de las mediciones
+Las mediciones se han hecho en Ubuntu 22.04.5 LTS, con hyperfine 2.0.0 y go 1.27.5.
+
+![Entorno](../imagenes/entorno.png)
 
 ### Tiempos de instalación de cada gestor
 

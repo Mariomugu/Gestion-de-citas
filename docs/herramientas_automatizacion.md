@@ -19,12 +19,12 @@ Las mediciones se han hecho en Ubuntu 22.04.5 LTS, con hyperfine 2.0.0 y go 1.27
 
 Los tiempos se han mediod con hyperfine para poder tomar una media de varias ejecuciones, en mi caso 3. xc y rex se instalan con `go install` y 1build y grog con el binario de su repositorio correspondiente.
 
-| Herramienta | Media | σ | Mín – Máx |
-|---|---|---|---|
-| xc v0.9.9 | 9.604 s | 0.376 s | 9.213 – 9.963 s |
-| rex v0.5.0 | 5.559 s | 1.667 s | 4.448 – 7.475 s |
-| 1build v1.10.4 | 1.034 s | 0.297 s | 0.770 – 1.355 s |
-| grog v0.50.0 | 16.885 s | 3.442 s | 13.059 – 19.729 s |
+Tiempo que tarda de media cada herramienta tras 3 instalaciones:
+
+- `xc` v0.9.9 tarda 9.604 s
+- `rex` v0.5.0 tarda 5.559 s
+- `1build` v1.10.4 tarda 1.034 s
+- `grog` v0.50.0 tarda 16.885 s
 
 ![Medición de instalación](../imagenes/instalacion.png)
 
@@ -39,13 +39,13 @@ lo instalé de forma manual: apt-mark showmanual no lo lista y no consta en el h
 De nuevo tomadas con hyperfine, esta vez con 200 ejecuciones de la tarea `check` en cada
 herramienta. Todas realizan la misma orden: gofmt -e internal/ > /dev/null
 
-| Herramienta | Media | σ | Mín – Máx |
-|---|---|---|---|
-| make | 3.2 ms | 0.4 ms | 2.6 – 5.0 ms |
-| rex | 3.2 ms | 0.2 ms | 2.8 – 4.5 ms |
-| 1build | 4.0 ms | 0.6 ms | 3.4 – 9.3 ms |
-| xc | 228.2 ms | 6.2 ms | 219.6 – 264.9 ms |
-| grog | 519.7 ms | 2.7 ms | 516.5 – 536.0 ms |
+Tiempo que tarda de media cada herramienta tras 200 ejecuciones:
+
+- `make` tarda 3.2 ms
+- `rex` tarda 3.2 ms
+- `1build` tarda 4.0 ms
+- `xc` tarda 228.2 ms
+- `grog` tarda 519.7 ms
 
 ![Medición de ejecución](../imagenes/ejecucion.png)
 

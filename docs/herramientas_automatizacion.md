@@ -51,6 +51,6 @@ herramienta. Todas realizan lo mismo: gofmt -e internal/ > /dev/null
 
 ## Decisión
 
-Utilizando como criterios los tiempos de ejecución e instalación que he medido con anterioridad, primero descarto grog y xc debido al elevado tiempo de ejecución respecto al resto de herramientas. Me quedarían make, rex y 1build. Todos con unos tiempos de ejecución muy similares, sin embargo destaca uno de los 3, `make`. No es solo el más rápido en ejecución, sino que además viene preinstalado en la mayoría de distribuciones de linux lo que ahorrará en la mayoría de casos el tiempo de instalación. 
+Utilizando como criterios los tiempos de ejecución e instalación que he medido con anterioridad, primero descarto grog y xc debido al elevado tiempo de ejecución respecto al resto de herramientas. Me quedarían make, rex y 1build. Todos con unos tiempos de ejecución muy similares, sin embargo make y rex son un poco más rápidos que 1build. Entre make y rex la diferencia es tan pequeña que no se puede decidir por tiempo de ejecución. Por ello voy a usar el tiempo de instalación como criterio definitivo, donde gana `make` al venir preinstalado en el entorno que he utilizado para las mediciones.
 
 Por lo tanto, decisión final: `make`

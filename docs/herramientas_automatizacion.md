@@ -8,7 +8,7 @@
 
 ## Gestor de tareas
 
-Las herramientas que he comparado son `xc`, `rex`, `1build` y `grog`. Finalmente `make` al estar ya instalado en la mayoría de entornos linux.
+Las herramientas que he comparado son `xc`, `rex`, `1build` y `grog`. Finalmente `make` al estar ya instalado en mi entorno de medición.
 
 ### Entorno de las mediciones
 Las mediciones se han hecho en Ubuntu 22.04.5 LTS, con hyperfine 2.0.0 y go 1.27.5.
@@ -27,6 +27,11 @@ Los tiempos se han mediod con hyperfine para poder tomar una media de varias eje
 | grog v0.50.0 | 16.885 s | 3.442 s | 13.059 – 19.729 s |
 
 ![Medición de instalación](../imagenes/instalacion.png)
+
+`make` no aparece en esta tabla porque ya está instalado en el entorno de medición y no
+lo instalé de forma manual: apt-mark showmanual no lo lista y no consta en el historial de apt.
+
+![make ya instalado](../imagenes/make_instalado.png)
 
 
 ### Tiempos de ejecución de `check`

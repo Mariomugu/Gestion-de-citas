@@ -6,7 +6,7 @@
 
 ## Gestor de tareas
 
-Las herramientas que he comparado son `xc`, `rex`, `1build` y `grog`. Finalmente `make` al estar ya instalado en mi entorno de medición.
+Las herramientas que se van a comparar son `xc`, `rex`, `1build`, `grog` y `make`. Los criterios que se utilizarán para tomar la decisión sobre que gestor de tareas utilizar son el tiempo de instalación y el tiempo de ejecución de la tarea check.
 
 ### Entorno de las mediciones
 Las mediciones se han hecho en Ubuntu 22.04.5 LTS, con hyperfine 2.0.0 y go 1.27.5.

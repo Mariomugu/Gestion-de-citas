@@ -26,7 +26,7 @@ Tiempo que tarda de media cada herramienta tras 3 instalaciones:
 
 ![Medición de instalación](../imagenes/instalacion.png)
 
-`make` no aparece en esta tabla porque ya está instalado en el entorno de medición y no
+`make` no se compara porque ya está instalado en el entorno de medición y no
 lo instalé de forma manual: apt-mark showmanual no lo lista y no consta en el historial de apt.
 
 ![make ya instalado](../imagenes/make_instalado.png)

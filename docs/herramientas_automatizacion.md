@@ -37,7 +37,7 @@ lo instalé de forma manual: apt-mark showmanual no lo lista y no consta en el h
 ### Tiempos de ejecución de `check`
 
 De nuevo tomadas con hyperfine, esta vez con 200 ejecuciones de la tarea `check` en cada
-herramienta. Todas realizan lo mismo: gofmt -e internal/ > /dev/null
+herramienta. Todas realizan la misma orden: gofmt -e internal/ > /dev/null
 
 | Herramienta | Media | σ | Mín – Máx |
 |---|---|---|---|

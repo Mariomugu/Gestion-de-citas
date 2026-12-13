@@ -1,11 +1,11 @@
-.PHONY: check install test
+.PHONY: check installdeps test
 
 # Solo comprueba la sintaxis, se descarta la salida con el código formateado pero los errores se muestran en la salida estándar.
 check:
 	gofmt -e internal/ > /dev/null
 
 # Actualmente no hay dependencias en go.mod, así que no hay nada que descargar, la orden se mantiene porque descargará las dependencias cuando existan
-install:
+installdeps:
 	go mod download
 
 # No hay ficheros *_test.go: go informa "no test files" y termina con 0.

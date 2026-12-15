@@ -45,6 +45,6 @@ Tiempo que tarda de media cada herramienta tras 200 ejecuciones:
 
 ## Decisión
 
-Utilizando como criterios los tiempos de ejecución e instalación que he medido con anterioridad, primero descarto grog y xc debido al elevado tiempo de ejecución respecto al resto de herramientas. Me quedarían make, rex y 1build. Todos con unos tiempos de ejecución muy similares, sin embargo make y rex son un poco más rápidos que 1build. Entre make y rex la diferencia es tan pequeña que no se puede decidir por tiempo de ejecución. Por ello voy a usar el tiempo de instalación como criterio definitivo, donde gana `make` al venir preinstalado en el entorno que he utilizado para las mediciones.
+Utilizando como criterios los tiempos de ejecución e instalación que he medido con anterioridad, primero descarto grog y xc debido a que tardan más de 60 veces lo que tardan las demás herramientas. Me quedarían taskctl, rex y 1build, las tres con unos tiempos de ejecución muy similares, ni 1 ms de diferencia. Como la diferencia es tan pequeña, no se puede decidir por tiempo de ejecución. Por ello voy a usar ahora el tiempo de instalación, aquí tanto taskctl como 1build tardan más de 1s mientras que `rex` con sus 539 ms tarda menos de de la mitad de tiempo que las otras dos opciones y siendo por tanto la mejor.
 
-Por lo tanto, decisión final: `make`
+Por lo tanto, decisión final: `rex`

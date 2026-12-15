@@ -6,7 +6,7 @@
 
 ## Gestor de tareas
 
-Las herramientas que se van a comparar son `xc`, `rex`, `1build`, `grog` y `make`. [Alternativas a make](https://awesomego.dev/build-automation)
+Las herramientas que se van a comparar son `xc`, `rex`, `1build`, `grog` y `taskctl`. [Alternativas a make](https://awesomego.dev/build-automation)
 
 Los criterios que se utilizarán para tomar la decisión sobre que gestor de tareas utilizar son el tiempo de instalación y el tiempo de ejecución de la tarea check.
 
@@ -17,35 +17,29 @@ Las mediciones se han hecho en Ubuntu 22.04.5 LTS, con hyperfine 2.0.0 y go 1.27
 
 ### Tiempos de instalación de cada gestor
 
-Los tiempos se han mediod con hyperfine para poder tomar una media de varias ejecuciones, en mi caso 3. xc y rex se instalan con `go install` y 1build y grog con el binario de su repositorio correspondiente.
+Los tiempos se han medido con hyperfine para poder tomar una media de varias ejecuciones, en este caso 5. Todas se han instalado de la misma forma, mediante el binario de su repositorio correspondiente, para que los tiempos sean comparables.
 
-Tiempo que tarda de media cada herramienta tras 3 instalaciones:
+Tiempo que tarda de media cada herramienta tras 5 instalaciones:
 
-- `xc` v0.9.9 tarda 9.604 s
-- `rex` v0.5.0 tarda 5.559 s
-- `1build` v1.10.4 tarda 1.034 s
-- `grog` v0.50.0 tarda 16.885 s
+- `xc` v0.9.9 tarda 1.48 s
+- `rex` v0.5.0 tarda 539.4 ms
+- `1build` v1.10.4 tarda 1.093 s
+- `grog` v0.50.0 tarda 19.433 s
+- `taskctl` v1.4.2 tarda 1.351 s
 
 ![Medición de instalación](../imagenes/instalacion.png)
 
-`make` no se compara porque ya está instalado en el entorno de medición y no
-lo instalé de forma manual: apt-mark showmanual no lo lista y no consta en el historial de apt.
-
-![make ya instalado](../imagenes/make_instalado.png)
-
-
 ### Tiempos de ejecución de `check`
 
-De nuevo tomadas con hyperfine, esta vez con 200 ejecuciones de la tarea `check` en cada
-herramienta. Todas realizan la misma orden: gofmt -e internal/ > /dev/null
+De nuevo tomadas con hyperfine, esta vez con 200 ejecuciones de la tarea `check` en cada herramienta. Todas realizan la misma orden: gofmt -e internal/ > /dev/null
 
 Tiempo que tarda de media cada herramienta tras 200 ejecuciones:
 
-- `make` tarda 3.2 ms
-- `rex` tarda 3.2 ms
-- `1build` tarda 4.0 ms
-- `xc` tarda 228.2 ms
-- `grog` tarda 519.7 ms
+- `rex` tarda 2.9 ms
+- `1build` tarda 3.5 ms
+- `xc` tarda 225.8 ms
+- `grog` tarda 518.5 ms
+- `taskctl` tarda 3.7 ms
 
 ![Medición de ejecución](../imagenes/ejecucion.png)
 

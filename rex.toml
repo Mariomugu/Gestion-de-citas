@@ -1,0 +1,3 @@
+[commands]
+check = "gofmt -e internal/ > /dev/null"
+installdeps = "go mod download"

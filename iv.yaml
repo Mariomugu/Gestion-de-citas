@@ -3,3 +3,4 @@ entidad: internal/citas/planificacion_semanal.go
 automatizar:
   fichero: rex.toml
   orden: rex
+test: internal/citas/planificacion_semanal_test.go

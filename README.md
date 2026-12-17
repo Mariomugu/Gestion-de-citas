@@ -33,3 +33,4 @@ Mediante el despliegue en la nube, el sistema podrá estar disponible de forma r
 Toda la configuración inicial se encuentra en [Configuracion.md](./Configuracion.md)
 
 Para comprobar la sintaxis de los archivos .go, ejecuta `rex check`.
+Para ejecutar los tests, ejecuta `rex test`.

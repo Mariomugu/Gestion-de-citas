@@ -14,6 +14,7 @@ o necesita escribir en el directorio de los fuentes.
 - Información que muestra al fallar: fichero y línea, valor esperado y valor obtenido.
 - Comparación de estructuras con campos privados sin configuración (sí o no).
 - Líneas necesarias para comprobar el tipo de un error.
+- Tiempo medio de ejecución del mismo test.
 
 ### Framework
 - Permite preparar datos nuevos para cada subtest (sí o no).
@@ -34,3 +35,68 @@ y got.
 axiom.
 - Para la ejecución se comparan go test, la CLI de ginkgo y go test
 acompañado de tparse, que no ejecuta los tests, sino que resume su salida.
+
+Los tiempos se miden con hyperfine y sin caché de tests. Si la diferencia entre
+dos es menor que su variación, se consideran iguales.
+
+## Resultados de aserciones
+
+### Información al fallar y código necesario
+testify, go-testdeep, gomega y got muestran el fichero y línea y los dos valores
+comparados, mientras que should muestra `{}` en ambos. Todas comparan los campos
+privados sin configuración. Para comprobar el tipo de un error, go-testdeep y
+gomega necesitan una línea, y testify, should y got necesitan dos.
+
+![Salidas de testify y go-testdeep](../imagenes/testify_testdeep.png)
+![Salidas de gomega y should](../imagenes/gomega_should.png)
+![Salida de got](../imagenes/got.png)
+
+### Tiempos
+- should: 282,3 ± 4,0 ms
+- go-testdeep: 304,1 ± 3,8 ms
+- testify: 358,0 ± 7,1 ms
+- got: 361,3 ± 4,3 ms
+- gomega: 372,4 ± 3,9 ms
+
+![Tiempos de las aserciones](../imagenes/tiempo_aserciones.png)
+
+### Pruebas realizadas
+Con cada biblioteca se han escrito los mismos dos tests. El primero falla a
+propósito para ver el mensaje, y el segundo comprueba el tipo de un error. Los
+tiempos se miden solo sobre el segundo.
+
+```go
+func TestFranjaDistinta(t *testing.T) {
+	esperada := Franja{dia: time.Tuesday, inicio: 9 * time.Hour, fin: 13 * time.Hour}
+	obtenida := Franja{dia: time.Tuesday, inicio: 9 * time.Hour, fin: 14 * time.Hour}
+	assert.Equal(t, esperada, obtenida)
+}
+
+func TestTipoDeError(t *testing.T) {
+	var err error = SinHuecoError{Peticion{servicio: CeraCompleta}}
+	var objetivo SinHuecoError
+	assert.ErrorAs(t, err, &objetivo)
+}
+```
+
+El ejemplo usa testify. En las demás cambian estas comprobaciones:
+
+```go
+// go-testdeep
+td.Cmp(t, obtenida, esperada)
+td.Cmp(t, err, td.Isa(SinHuecoError{}))
+
+// gomega
+gomega.NewWithT(t).Expect(obtenida).To(gomega.Equal(esperada))
+gomega.NewWithT(t).Expect(err).To(gomega.BeAssignableToTypeOf(SinHuecoError{}))
+
+// should
+should.BeEqual(t, obtenida, esperada)
+var objetivo SinHuecoError
+should.BeErrorAs(t, err, &objetivo)
+
+// got
+got.T(t).Equal(obtenida, esperada)
+var objetivo SinHuecoError
+got.T(t).True(errors.As(err, &objetivo))
+```

@@ -150,3 +150,33 @@ nombre del caso. Las líneas de cada test son:
 - testcase: 692,6 ± 5,4 ms
 
 ![Tiempos de los frameworks](../imagenes/tiempos_frameworks.png)
+
+## Resultados de ejecución
+
+### Pruebas realizadas
+Se han ejecutado con las tres los mismos tests escritos con testing: uno pasa,
+otro falla si se define la variable `FALLAR` y otro se omite. Además, se ejecutan
+quitando el permiso de escritura al directorio de los fuentes.
+
+### Resumen, cobertura, orden y escritura
+- go test: muestra el resultado de cada test con `-v`, pero no los cuenta. Mide
+  la cobertura, permite el orden aleatorio y funciona sin escribir en los
+  fuentes.
+- go test con tparse: cuenta los pasados, fallados y omitidos. Mide la
+  cobertura, permite el orden aleatorio y funciona sin escribir en los fuentes.
+- CLI de ginkgo: con tests de testing no cuenta los resultados ni permite el
+  orden aleatorio. Mide la cobertura, pero falla si no puede escribir en el
+  directorio de los fuentes, por lo que queda descartada.
+
+![Salidas de la CLI de ginkgo](../imagenes/ginkgo.png)
+![Salidas de go test y tparse](../imagenes/gotest_tparse.png)
+
+### Tiempos
+- go test con tparse: 270,6 ± 3,3 ms
+- go test: 283,5 ± 3,1 ms
+- CLI de ginkgo: 499,3 ± 9,8 ms
+
+La diferencia entre las dos primeras se mantiene al repetir la medida en orden
+inverso (272,0 ± 3,1 ms frente a 280,6 ± 3,4 ms).
+
+![Tiempos de ejecución](../imagenes/tiempos_ejecucion.png)

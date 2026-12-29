@@ -180,3 +180,14 @@ La diferencia entre las dos primeras se mantiene al repetir la medida en orden
 inverso (272,0 ± 3,1 ms frente a 280,6 ± 3,4 ms).
 
 ![Tiempos de ejecución](../imagenes/tiempos_ejecucion.png)
+
+## Decisión
+- Aserciones: `go-testdeep`. should es más rápida, pero al fallar no muestra los
+  valores. De las demás, go-testdeep es la más rápida y comprueba el tipo de un
+  error en una sola línea. Además, su salida es de las más claras, ya que señala
+  con colores el campo que difiere.
+- Framework: `testing`. Es el más rápido y el que necesita menos líneas, además cumple
+  el resto de criterios igual que los demás.
+- Ejecución: `go test` con tparse. Es la más rápida y la única que cuenta los
+  tests pasados, fallados y omitidos. Como tparse solo resume la salida de
+  go test, se puede prescindir de él y usar go test solo cuando convenga.

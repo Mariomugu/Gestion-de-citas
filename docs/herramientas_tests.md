@@ -100,3 +100,53 @@ got.T(t).Equal(obtenida, esperada)
 var objetivo SinHuecoError
 got.T(t).True(errors.As(err, &objetivo))
 ```
+## Resultados de frameworks
+
+### Pruebas realizadas
+Con cada framework se ha escrito el mismo test con dos casos, que comprueba el
+mensaje de `SinHuecoError`. Cada caso crea sus propios datos y se comprueba con
+un `if`, sin biblioteca de aserciones. Para ver el fallo se cambia el mensaje
+esperado desde la línea de órdenes, sin modificar el test.
+
+Versión con testing:
+
+```go
+func TestMensaje(t *testing.T) {
+	casos := map[string]Servicio{"facial": LimpiezaFacial, "cera": CeraCompleta}
+	for nombre, servicio := range casos {
+		t.Run(nombre, func(t *testing.T) {
+			peticion := Peticion{servicio: servicio}
+			err := SinHuecoError{peticion}
+			if err.Error() != prefijo+servicio.nombre {
+				t.Errorf("mensaje incorrecto: %q", err.Error())
+			}
+		})
+	}
+}
+```
+
+En los demás cambia la forma de declarar los casos: ginkgo usa `DescribeTable` y
+`Entry`; testcase, `Context`, `Let` y `Test`; testo, `testo.Test`, y axiom,
+`RunCase`.
+
+### Datos, nombre del caso y código necesario
+Los cinco permiten crear datos nuevos en cada caso y muestran en el fallo el
+nombre del caso. Las líneas de cada test son:
+
+- testing: 14
+- testo: 17
+- ginkgo: 19
+- axiom: 19
+- testcase: 22
+
+![Fallos con testing y ginkgo](../imagenes/testing_ginko.png)
+![Fallos con testcase, testo y axiom](../imagenes/testcase_testo_axiom.png)
+
+### Tiempos
+- testing: 281,1 ± 3,3 ms
+- axiom: 293,6 ± 6,3 ms
+- testo: 305,5 ± 4,5 ms
+- ginkgo: 456,4 ± 5,1 ms
+- testcase: 692,6 ± 5,4 ms
+
+![Tiempos de los frameworks](../imagenes/tiempos_frameworks.png)

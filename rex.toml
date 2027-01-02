@@ -1,3 +1,4 @@
 [commands]
 check = "gofmt -e internal/ > /dev/null"
 installdeps = "go mod download"
+test = "go test -json ./... | go tool tparse -all"

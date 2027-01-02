@@ -32,5 +32,7 @@ Mediante el despliegue en la nube, el sistema podrá estar disponible de forma r
 # Configuración inicial
 Toda la configuración inicial se encuentra en [Configuracion.md](./Configuracion.md)
 
-Para comprobar la sintaxis de los archivos .go, ejecuta `rex check`.
-Para ejecutar los tests, ejecuta `rex test`.
+# Tareas
+- Las tareas se ejecutan con [rex](https://github.com/rexrun-dev/rex). Para instalarlo, ejecuta `go install rexrun.dev/rex/cmd/rex@v0.5.0`. El paquete `rex` de apt es otro programa distinto.
+- Para comprobar la sintaxis de los archivos .go, ejecuta `rex check`.
+- Para ejecutar los tests, ejecuta `rex test`.
